@@ -86,22 +86,10 @@ export function Header() {
       <div className="border-b border-linie bg-cald/95 supports-[backdrop-filter]:bg-cald/90">
         <div className="container-x flex h-16 items-center gap-4">
           <Link href="/" className="shrink-0 rounded-lg"><Logo /></Link>
-          <nav className="ml-2 hidden min-w-0 flex-1 xl:block" aria-label="Navigare principală">
-            <ul className="flex items-center gap-1">
-              {nav.map((n, i) => (
-                <li key={n.href} className={i >= nav.length - 1 ? "hidden 2xl:block" : undefined}>
-                  <Link href={n.href} aria-current={active(n.href) ? "page" : undefined}
-                    className={cn("whitespace-nowrap rounded-full px-2.5 py-2 2xl:px-3 text-[0.95rem] font-medium text-ink hover:bg-petrol-50 hover:text-petrol", active(n.href) && "bg-petrol-50 text-petrol")}>
-                    {n.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
           <div className="ml-auto flex items-center gap-2">
             <div className="hidden md:block"><A11yControls /></div>
             <Link href="/cont/" className="hidden h-10 items-center gap-2 rounded-full px-3 whitespace-nowrap text-sm font-medium text-petrol hover:bg-petrol-50 lg:flex">
-              <UserRound className="size-4" aria-hidden /><span className="sr-only 2xl:not-sr-only">{user ? user.name : "Contul meu"}</span>
+              <UserRound className="size-4" aria-hidden /><span className="sr-only xl:not-sr-only">{user ? user.name : "Contul meu"}</span>
             </Link>
             <Link href="/propune/" className="btn btn-primary hidden !min-h-10 !py-2 sm:inline-flex"><Plus className="size-4" aria-hidden />Propune o idee</Link>
             <button onClick={() => setOpen(true)} className="grid size-11 place-items-center rounded-full border border-linie bg-white text-petrol xl:hidden" aria-label="Deschide meniul" aria-expanded={open} aria-controls="meniu-mobil">
@@ -112,6 +100,18 @@ export function Header() {
             </button>
           </div>
         </div>
+        <nav className="hidden border-t border-linie/70 xl:block" aria-label="Navigare principală">
+          <div className="container-x"><ul className="-mx-3 flex h-12 items-center gap-1 overflow-x-auto">
+            {nav.map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} aria-current={active(n.href) ? "page" : undefined}
+                  className={cn("whitespace-nowrap rounded-full px-3 py-2 text-[0.95rem] font-medium text-ink hover:bg-petrol-50 hover:text-petrol", active(n.href) && "bg-petrol-50 text-petrol")}>
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul></div>
+        </nav>
       </div>
 
       {open && (
