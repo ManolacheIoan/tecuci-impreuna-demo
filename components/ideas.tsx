@@ -41,7 +41,7 @@ export function VoteButton({ idea, size = "md" }: { idea: Idea; size?: "md" | "l
   return (
     <button
       type="button" onClick={onClick} disabled={!hydrated || closed} aria-pressed={voted}
-      aria-label={`${voted ? "Retrage susținerea" : "Susțin"} ideea „${idea.title}”. ${idea.votes} voturi.`}
+      aria-label={`${closed ? "Vot închis" : voted ? "Susții" : "Susțin"}: ideea „${idea.title}”, ${idea.votes} voturi${voted ? " (apasă din nou ca să retragi votul)" : ""}`}
       className={cn(
         "relative inline-flex items-center gap-2 rounded-full border-2 font-semibold transition-colors disabled:cursor-not-allowed",
         size === "lg" ? "min-h-13 px-6 text-lg" : "min-h-11 px-4",
@@ -65,7 +65,8 @@ export function VoteButton({ idea, size = "md" }: { idea: Idea; size?: "md" | "l
   );
 }
 
-export function IdeaCard({ idea, showImage = true }: { idea: Idea; showImage?: boolean }) {
+export function IdeaCard({ idea, showImage = true, level = 3 }: { idea: Idea; showImage?: boolean; level?: 2 | 3 }) {
+  const H = level === 2 ? "h2" : "h3";
   const href = ideaHref(idea);
   return (
     <article className="card group relative flex h-full flex-col overflow-hidden transition-shadow hover:shadow-lg">
@@ -79,9 +80,9 @@ export function IdeaCard({ idea, showImage = true }: { idea: Idea; showImage?: b
           <CategoryBadge id={idea.category} />
           <StatusPill status={idea.status} />
         </div>
-        <h3 className="h3 text-[1.2rem] text-ink">
+        <H className="h3 text-[1.2rem] text-ink">
           <Link href={href} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-focus-within:underline">{idea.title}</Link>
-        </h3>
+        </H>
         <p className="line-clamp-2 text-[0.97rem] text-ardezie">{idea.summary}</p>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.85rem] text-ardezie">
           <span className="inline-flex items-center gap-1"><MapPin className="size-3.5" aria-hidden />{zoneById[idea.zone].label}</span>

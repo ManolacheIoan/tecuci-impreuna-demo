@@ -117,14 +117,14 @@ export default function Home() {
           <h2 className="h2 max-w-2xl">Cum funcționează</h2>
           <ol className="mt-10 grid gap-5 md:grid-cols-4">
             {steps.map((s, n) => (
-              <Reveal key={s.title} delay={n * 0.1}>
-                <li className="relative h-full rounded-2xl border border-white/15 bg-white/5 p-6">
+              <li key={s.title} className="h-full"><Reveal delay={n * 0.1} className="h-full">
+                <div className="relative h-full rounded-2xl border border-white/15 bg-white/5 p-6">
                   <span className="font-display text-5xl font-extrabold text-white/15" aria-hidden>{n + 1}</span>
                   <s.icon className="mt-2 size-8 text-tera" aria-hidden />
                   <h3 className="h3 mt-4 text-xl">{s.title}</h3>
                   <p className="mt-2 text-white/80">{s.text}</p>
-                </li>
-              </Reveal>
+                </div>
+              </Reveal></li>
             ))}
           </ol>
         </div>

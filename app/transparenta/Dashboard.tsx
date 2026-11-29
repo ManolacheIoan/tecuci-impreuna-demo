@@ -51,7 +51,7 @@ export function Dashboard() {
         <ChartCard title="Timpul mediu de răspuns al primăriei" note="În zile, pentru ideile care au trecut de 100 de voturi." rows={responseTime} unit="zile"><VBars rows={responseTime} unit="zile" /></ChartCard>
         <ChartCard title="Zonele cu cele mai multe propuneri și sesizări" rows={byZone} unit="propuneri"><HBars rows={byZone} unit="propuneri" /></ChartCard>
         <figure className="card p-5 md:p-6">
-          <figcaption className="flex items-start justify-between gap-2"><h3 className="h3 text-lg">Rata de rezolvare a problemelor</h3><DemoTag /></figcaption>
+          <figcaption className="flex items-start justify-between gap-2"><h2 className="h3 text-lg">Rata de rezolvare a problemelor</h2><DemoTag /></figcaption>
           <p className="mt-6 font-display text-6xl font-extrabold text-petrol">{solvedRate}%</p>
           <p className="mt-1 text-ardezie">{stats.solvedReports} din {stats.reports} probleme raportate au fost rezolvate.</p>
           <div className="mt-6 h-4 overflow-hidden rounded-full bg-crem" role="img" aria-label={`${solvedRate}% rezolvate`}>

@@ -94,7 +94,7 @@ export function IdeasBrowser() {
 
       {list.length ? (
         <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {list.map((i) => <IdeaCard key={i.id} idea={i} />)}
+          {list.map((i) => <IdeaCard key={i.id} idea={i} level={2} />)}
         </div>
       ) : (
         <div className="card mt-6 p-10 text-center">

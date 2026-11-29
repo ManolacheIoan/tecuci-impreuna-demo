@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AlertTriangle, Contrast, Menu, X, UserRound, Plus, ChevronRight } from "lucide-react";
 import { Logo } from "./art";
-import { nav, moreNav, site } from "@/content/site";
+import { nav, moreNav } from "@/content/site";
 import { useApp } from "@/lib/store";
 import { useAnnouncements } from "@/data/hooks";
 import { cn } from "@/lib/utils";
@@ -85,7 +85,7 @@ export function Header() {
     <header className="no-print sticky top-0 z-50">
       <div className="border-b border-linie bg-cald/95 supports-[backdrop-filter]:bg-cald/90">
         <div className="container-x flex h-16 items-center gap-4">
-          <Link href="/" className="shrink-0 rounded-lg" aria-label={`${site.name} — acasă`}><Logo /></Link>
+          <Link href="/" className="shrink-0 rounded-lg"><Logo /></Link>
           <nav className="ml-4 hidden flex-1 xl:block" aria-label="Navigare principală">
             <ul className="flex items-center gap-1">
               {nav.map((n) => (
