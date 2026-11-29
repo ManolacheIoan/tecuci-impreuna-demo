@@ -75,12 +75,13 @@ export function SectionHead({ eyebrow, title, intro, action, center }: { eyebrow
 
 export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro?: React.ReactNode; children?: React.ReactNode }) {
   return (
-    <section className="relative overflow-hidden border-b border-linie bg-gradient-to-b from-petrol-50 to-cald">
-      <div className="dot-grid absolute inset-0 opacity-60" aria-hidden />
-      <div className="container-x relative py-10 md:py-14">
+    <section className="paper-hero relative overflow-hidden bg-crem">
+      <span className="torn" aria-hidden />
+      <svg aria-hidden viewBox="0 0 120 120" className="pointer-events-none absolute -right-6 top-6 hidden size-44 rotate-12 text-tera/25 md:block"><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" strokeWidth="5" strokeDasharray="2 10" strokeLinecap="round" /><circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" strokeWidth="3" /></svg>
+      <div className="container-x relative pb-14 pt-10 md:pb-16 md:pt-14">
         <p className="eyebrow mb-2">{eyebrow}</p>
-        <h1 className="h-display text-[2rem] text-petrol md:text-5xl">{title}</h1>
-        {intro && <p className="mt-3 max-w-2xl text-lg text-ardezie">{intro}</p>}
+        <h1 className="h-display max-w-4xl text-[2.1rem] text-petrol md:text-[3.4rem]">{title}</h1>
+        {intro && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ardezie">{intro}</p>}
         {children}
       </div>
     </section>

@@ -64,12 +64,13 @@ export default function Home() {
         <div className="container-x">
           <p className="eyebrow mb-2 !text-[#a8d5bd]">Simplu, în 4 pași</p>
           <h2 className="h2 max-w-2xl">Cum funcționează</h2>
-          <ol className="mt-10 grid gap-5 md:grid-cols-4">
+          <ol className="relative mt-10 grid gap-5 md:grid-cols-4">
+            <li role="presentation" aria-hidden className="pointer-events-none absolute inset-x-[12%] top-[3.4rem] hidden border-t-2 border-dashed border-white/25 md:block" />
             {steps.map((s, n) => (
               <li key={s.title} className="h-full"><Reveal delay={n * 0.1} className="h-full">
-                <div className="relative h-full rounded-2xl border border-white/15 bg-white/5 p-6">
-                  <span className="font-display text-5xl font-extrabold text-white/15" aria-hidden>{n + 1}</span>
-                  <s.icon className="mt-2 size-8 text-tera" aria-hidden />
+                <div className="relative h-full rounded-2xl bg-transparent p-2 md:text-center [&>svg]:md:mx-auto [&>span]:md:mx-auto">
+                  <span className="relative z-10 grid size-14 place-items-center rounded-full bg-tera-d font-hand text-3xl font-bold text-white ring-8 ring-petrol" aria-hidden>{n + 1}</span>
+                  <s.icon className="mt-5 size-7 text-tera" aria-hidden />
                   <h3 className="h3 mt-4 text-xl">{s.title}</h3>
                   <p className="mt-2 text-white/80">{s.text}</p>
                 </div>

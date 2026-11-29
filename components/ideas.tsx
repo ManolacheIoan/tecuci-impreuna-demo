@@ -45,8 +45,7 @@ export function VoteButton({ idea, size = "md" }: { idea: Idea; size?: "md" | "l
       className={cn(
         "relative inline-flex items-center gap-2 rounded-full border-2 font-semibold transition-colors disabled:cursor-not-allowed",
         size === "lg" ? "min-h-13 px-6 text-lg" : "min-h-11 px-4",
-        voted ? "border-tera-d bg-tera-d text-white" : "border-tera-d/40 bg-white text-tera-d hover:border-tera-d hover:bg-tera-50",
-        closed && "border-linie bg-crem text-ardezie hover:bg-crem",
+        closed ? "border-linie bg-crem text-ardezie" : voted ? "border-tera-d bg-tera-d text-white" : "border-tera-d/40 bg-white text-tera-d hover:border-tera-d hover:bg-tera-50",
       )}
     >
       <span className="relative grid place-items-center">
@@ -60,7 +59,7 @@ export function VoteButton({ idea, size = "md" }: { idea: Idea; size?: "md" | "l
         </AnimatePresence>
       </span>
       <span>{closed ? "Vot închis" : voted ? "Susții" : "Susțin"}</span>
-      <span className={cn("tabular-nums", voted ? "text-white/90" : "text-ink")} aria-hidden>{fmtNum(idea.votes)}</span>
+      <span className={cn("tabular-nums", voted && !closed ? "text-white/90" : "text-ink")} aria-hidden>{fmtNum(idea.votes)}</span>
     </button>
   );
 }
@@ -69,7 +68,11 @@ export function IdeaCard({ idea, showImage = true, level = 3 }: { idea: Idea; sh
   const H = level === 2 ? "h2" : "h3";
   const href = ideaHref(idea);
   return (
-    <article className="card group relative flex h-full flex-col overflow-hidden transition-shadow hover:shadow-lg">
+    <article className="card group relative flex h-full flex-col overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-lg">
+      {showImage && <span className="tape left-1/2 -top-1.5 -translate-x-1/2 rotate-[-3deg]" aria-hidden />}
+      {showImage && (idea.status === "realizata" || idea.status === "aprobata") && (
+        <span aria-hidden className={cn("absolute right-3 top-3 z-[6] rotate-[-10deg] rounded-md border-[3px] bg-white/85 px-2 py-0.5 font-display text-[0.72rem] font-extrabold uppercase tracking-[0.14em]", idea.status === "realizata" ? "border-tera-d text-tera-d" : "border-salvie-d text-salvie-d")}>{idea.status === "realizata" ? "Realizat" : "Aprobat"}</span>
+      )}
       {showImage && (
         idea.image
           ? <Photo k={idea.image as never} className="aspect-[16/8]" sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw" />

@@ -64,8 +64,9 @@ export function NewsStrip() {
   return (
     <div className="no-scrollbar -mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
       {list.map((a) => (
-        <Link key={a.id} href={`/anunturi/${a.id}/`} className="card min-w-[78%] snap-start p-5 hover:border-petrol sm:min-w-[45%] md:min-w-0">
-          <p className="flex items-center gap-2 text-[0.8rem] font-semibold text-petrol">
+        <Link key={a.id} href={`/anunturi/${a.id}/`} className={`relative min-w-[78%] snap-start border-t-[6px] bg-[#fbf9f4] p-5 pt-6 shadow-[2px_6px_14px_-4px_rgb(0_0_0/.18)] transition-transform hover:-translate-y-0.5 sm:min-w-[45%] md:min-w-0 ${a.priority === "urgent" ? "border-red-700" : a.priority === "important" ? "border-amber-500" : "border-petrol"}`}>
+          <span aria-hidden className="absolute left-1/2 top-1.5 size-3.5 -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#fff9_0_18%,#2a2a2a_22%)] shadow-[0_2px_2px_rgb(0_0_0/.3)]" />
+          <p className="mt-2 flex flex-wrap items-center gap-2 text-[0.8rem] font-semibold text-petrol">
             <Megaphone className="size-3.5" aria-hidden />{announcementTypes[a.type]}
             {a.priority === "urgent" && <span className="rounded-full bg-red-700 px-2 text-[0.7rem] text-white">Urgent</span>}
             {a.priority === "important" && <span className="rounded-full bg-amber-100 px-2 text-[0.7rem] text-amber-900">Important</span>}

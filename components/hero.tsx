@@ -59,7 +59,7 @@ function Board() {
           </div>
 
           {/* 5. fluturaș cu talon de rupt */}
-          <div className="relative mx-auto mt-6 w-[88%] rotate-[0.8deg] bg-white shadow-[2px_6px_10px_rgb(0_0_0/.16)]">
+          <div className="relative mx-auto mt-6 hidden w-[88%] rotate-[0.8deg] sm:block bg-white shadow-[2px_6px_10px_rgb(0_0_0/.16)]">
             <span aria-hidden className="absolute -top-2 left-8 h-5 w-14 rotate-[-6deg] bg-[#e8dcc0]/80" />
             <span aria-hidden className="absolute -top-2 right-8 h-5 w-14 rotate-[5deg] bg-[#e8dcc0]/80" />
             <div className="px-5 pb-3 pt-5 text-center">
