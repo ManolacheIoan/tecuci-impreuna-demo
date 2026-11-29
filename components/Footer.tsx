@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { Logo } from "./art";
+import { FooterCta } from "./FooterCta";
 import { site } from "@/content/site";
 
 const cols = [
@@ -12,8 +13,9 @@ const cols = [
 
 export function Footer() {
   return (
-    <footer className="no-print mt-20 bg-petrol-2 pb-28 text-white/85 xl:pb-0">
-      <div className="container-x grid gap-10 py-14 lg:grid-cols-[1.3fr_3fr]">
+    <footer className="no-print mt-24 bg-petrol-2 pb-28 text-white/85 xl:pb-0">
+      <FooterCta />
+      <div className="container-x grid gap-10 pb-14 lg:grid-cols-[1.3fr_3fr]">
         <div>
           <Logo light />
           <p className="mt-4 max-w-sm text-[0.95rem] text-white/75">{site.tagline}. Un loc unde ideile locuitorilor devin proiecte, iar ce face primăria se vede.</p>

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Heart, Scale, ShieldCheck, Users, MessageSquareOff, Ban, Eye, Clock, FileText } from "lucide-react";
 import { PageHero, SectionHead, DemoTag } from "@/components/ui";
-import { CityScene } from "@/components/art";
 import { Faq } from "@/components/guide";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/utils";
@@ -34,7 +33,13 @@ export default function Page() {
           <p className="mt-4 text-lg">Vrem un Tecuci mai sigur, mai curat, mai frumos și mai activ. Cine locuiește aici știe cel mai bine ce trebuie schimbat. Platforma pune ideile tuturor într-un singur loc, le ordonează după cât de mult contează pentru oameni și arată, la vedere, ce se întâmplă cu ele.</p>
           <p className="mt-3 text-lg">Platforma este <strong>apolitică</strong>: nu aparține niciunui partid și nu promovează pe nimeni.</p>
         </div>
-        <CityScene className="w-full" />
+        <figure className="cork relative rounded-[1.4rem] p-8 shadow-[0_0_0_10px_#6e4b2f] md:p-12">
+          <div className="relative mx-auto max-w-md rotate-[-1.5deg] bg-[#fbf7ee] p-8 shadow-[3px_8px_16px_rgb(0_0_0/.2)]">
+            <span className="tape -top-2.5 left-1/2 -translate-x-1/2 rotate-[2deg]" aria-hidden />
+            <blockquote className="font-hand text-[1.9rem] leading-[1.15] text-petrol">„Cine locuiește aici știe cel mai bine ce trebuie schimbat.”</blockquote>
+            <figcaption className="mt-4 text-sm font-semibold text-ardezie">Ideea de la care pornește platforma</figcaption>
+          </div>
+        </figure>
       </section>
 
       <section className="bg-white py-12">

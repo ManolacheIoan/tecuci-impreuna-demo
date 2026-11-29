@@ -17,13 +17,34 @@ export function Account() {
   if (!s.hydrated) return <div className="container-x py-20 text-ardezie">Se încarcă…</div>;
 
   if (!s.user) return (
-    <div className="container-x max-w-lg py-14">
-      <div className="card p-8 text-center">
-        <LogIn className="mx-auto size-10 text-petrol" aria-hidden />
+    <div className="container-x grid items-start gap-8 py-12 md:py-16 lg:grid-cols-[1fr_1.1fr]">
+      <div className="card relative p-8 md:p-10">
+        <span className="tape -top-2 left-10 rotate-[-4deg]" aria-hidden />
+        <LogIn className="size-10 text-petrol" aria-hidden />
         <h2 className="h3 mt-4 text-2xl">Intră în contul tău</h2>
-        <p className="mt-2 text-ardezie">În varianta reală, autentificarea se face simplu, cu numărul de telefon sau e-mail (cod de unică folosință).</p>
-        <button className="btn btn-primary mt-6 w-full" onClick={() => s.login("Vizitator Demo")}>Intră ca demo</button>
-        <p className="mt-3 text-sm text-ardezie">Demo: nu se cere nicio parolă și nu se trimite nimic.</p>
+        <p className="mt-2 text-lg text-ardezie">Fără parole de ținut minte. Scrii numărul de telefon sau e-mailul, primești un cod și ai intrat.</p>
+        <ol className="mt-6 space-y-3">
+          {["Scrii telefonul sau e-mailul", "Primești un cod de 6 cifre", "Îl introduci și gata"].map((t, i) => (
+            <li key={t} className="flex items-center gap-3"><span className="grid size-8 shrink-0 place-items-center rounded-full bg-tera-d font-hand text-xl font-bold text-white" aria-hidden>{i + 1}</span>{t}</li>
+          ))}
+        </ol>
+        <button className="btn btn-primary mt-8 w-full !min-h-13 text-lg" onClick={() => s.login("Vizitator Demo")}>Intră ca demo</button>
+        <p className="mt-3 text-center text-sm text-ardezie">Demo: nu se cere nicio parolă și nu se trimite nimic.</p>
+      </div>
+      <div>
+        <p className="eyebrow mb-2">În contul tău găsești</p>
+        <h2 className="h2 text-petrol">Totul despre implicarea ta, într-un singur loc</h2>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+          {[
+            { icon: Lightbulb, t: "Ideile tale", d: "Ce ai propus și în ce stadiu e fiecare idee." },
+            { icon: Heart, t: "Voturile tale", d: "Ideile pe care le susții și ce s-a întâmplat cu ele." },
+            { icon: Bell, t: "Notificări", d: "Te anunțăm când o idee își schimbă statusul sau apare un anunț." },
+            { icon: CalendarCheck, t: "Evenimente", d: "Evenimentele la care ai spus că participi." },
+          ].map((x) => (
+            <li key={x.t} className="rounded-2xl bg-white p-5 ring-1 ring-linie"><x.icon className="size-6 text-salvie-d" aria-hidden /><h3 className="h3 mt-3 text-lg">{x.t}</h3><p className="mt-1 text-ardezie">{x.d}</p></li>
+          ))}
+        </ul>
+        <p className="mt-6 text-ardezie">Nu vrei cont? Poți citi tot site-ul și fără el. <Link href="/ghid/" className="font-semibold text-petrol underline">Vezi ghidul</Link>.</p>
       </div>
     </div>
   );
