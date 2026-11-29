@@ -22,9 +22,9 @@ export const fmtNum = (n: number) => n.toLocaleString("ro-RO");
 
 /** Open Graph pentru subpagini (Next înlocuiește tot obiectul openGraph, deci repetăm imaginea). */
 export const og = (title: string, path: string, description?: string) => ({
-  type: "website" as const, locale: "ro_RO", siteName: "Tecuci Împreună", title, description,
+  type: "website" as const, locale: "ro_RO", siteName: "Viitorul Tecuciului", title, description,
   url: SITE_URL + path,
-  images: [{ url: SITE_URL + "/og.jpg", width: 1200, height: 630, alt: "Tecuci Împreună — platformă civică (demo)" }],
+  images: [{ url: SITE_URL + "/og.jpg", width: 1200, height: 630, alt: "Viitorul Tecuciului — platformă civică (demo)" }],
 });
 
 export const pageMeta = (title: string, description: string, path: string) => ({

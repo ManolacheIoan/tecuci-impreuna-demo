@@ -5,7 +5,7 @@ import { CityScene } from "@/components/art";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/utils";
 
-export const metadata = pageMeta("Despre platformă", "Misiunea platformei Tecuci Împreună, cum funcționează, regulile comunității, angajamentele propuse ale primăriei și întrebări frecvente.", "/despre/");
+export const metadata = pageMeta("Despre platformă", "Misiunea platformei Viitorul Tecuciului, cum funcționează, regulile comunității, angajamentele propuse ale primăriei și întrebări frecvente.", "/despre/");
 
 const rules = [
   { icon: Heart, t: "Respect", d: "Vorbim politicos, chiar și când nu suntem de acord." },

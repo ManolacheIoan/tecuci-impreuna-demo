@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Prezentare pentru Primăria Municipiului Tecuci",
   description: "Propunerea Manotek pentru o platformă civică în Tecuci: problema, soluția, beneficii, exemple din România, plan-pilot de 3 luni.",
   alternates: { canonical: SITE_URL + "/prezentare/" },
-  openGraph: og("Prezentare: Tecuci Împreună", "/prezentare/"),
+  openGraph: og("Prezentare: Viitorul Tecuciului", "/prezentare/"),
 };
 
 function Slide({ n, eyebrow, title, children, dark }: { n: number; eyebrow: string; title: string; children: React.ReactNode; dark?: boolean }) {
@@ -46,7 +46,7 @@ export default function Page() {
           <div>
             <Emblem className="size-16" />
             <p className="eyebrow mt-6">Propunere pentru {site.cityHall}</p>
-            <h1 id="s0" className="h-display mt-3 text-5xl text-petrol md:text-7xl">Tecuci Împreună</h1>
+            <h1 id="s0" className="h-display mt-3 text-5xl text-petrol md:text-7xl">Viitorul Tecuciului</h1>
             <p className="mt-5 text-2xl text-ardezie">O platformă prin care locuitorii propun idei, le votează, raportează probleme și văd ce face primăria cu ele.</p>
             <p className="mt-8 font-semibold">Realizat de {site.author.company} · {site.author.name}</p>
           </div>

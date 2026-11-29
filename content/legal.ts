@@ -4,7 +4,7 @@ export type LegalDoc = { slug: string; title: string; intro: string; sections: {
 export const legal: Record<string, LegalDoc> = {
   confidentialitate: {
     slug: "confidentialitate", title: "Politica de confidențialitate (GDPR)",
-    intro: "Cum colectăm, folosim și protejăm datele tale personale pe platforma Tecuci Împreună.",
+    intro: "Cum colectăm, folosim și protejăm datele tale personale pe platforma Viitorul Tecuciului.",
     sections: [
       { h: "Cine este operatorul datelor", p: ["Operatorul datelor ar fi [Primăria Municipiului Tecuci — de completat], cu sediul la [adresa — de completat]. Responsabilul cu protecția datelor (DPO): [de completat]."] },
       { h: "Ce date colectăm", p: ["Prenumele și numele (public apare doar prenumele și inițiala numelui).", "Opțional: adresa de e-mail și numărul de telefon, ca să te anunțăm despre ideea ta.", "Conținutul ideilor, comentariilor și sesizărilor, inclusiv locația pe hartă și pozele trimise."] },
@@ -25,7 +25,7 @@ export const legal: Record<string, LegalDoc> = {
   },
   termeni: {
     slug: "termeni", title: "Termeni și condiții",
-    intro: "Regulile de folosire a platformei Tecuci Împreună.",
+    intro: "Regulile de folosire a platformei Viitorul Tecuciului.",
     sections: [
       { h: "Cine poate folosi platforma", p: ["Orice persoană care locuiește, muncește sau învață în Tecuci, de la 14 ani în sus. [Condițiile exacte — de completat]"] },
       { h: "Conținutul publicat", p: ["Ești responsabil pentru ce publici. Ideile și comentariile trebuie să respecte regulile comunității. Moderatorii pot ascunde conținutul care le încalcă, cu explicarea motivului."] },

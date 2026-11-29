@@ -1,7 +1,7 @@
 import type { CategoryId, IdeaStatus, ZoneId, AnnouncementType, ReportType, ReportStatus, EventType } from "./types";
 
 export const site = {
-  name: "Tecuci Împreună",
+  name: "Viitorul Tecuciului",
   tagline: "Platforma civică a locuitorilor din Tecuci",
   city: "Municipiul Tecuci",
   cityHall: "Primăria Municipiului Tecuci",

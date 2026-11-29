@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const i = ideas.find((x) => x.id === id);
   if (!i) return {};
-  return pageMeta(i.title, `${i.summary} Idee propusă de un locuitor pe platforma Tecuci Împreună (demo).`, `/idei/${i.id}/`);
+  return pageMeta(i.title, `${i.summary} Idee propusă de un locuitor pe platforma Viitorul Tecuciului (demo).`, `/idei/${i.id}/`);
 }
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {

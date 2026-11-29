@@ -2,7 +2,7 @@ import { PageHero } from "@/components/ui";
 import { pageMeta } from "@/lib/utils";
 import { Dashboard } from "./Dashboard";
 
-export const metadata = pageMeta("Transparență", "Cifrele platformei Tecuci Împreună: idei pe categorii și status, voturi pe lună, timp de răspuns, zone active și rata de rezolvare a problemelor.", "/transparenta/");
+export const metadata = pageMeta("Transparență", "Cifrele platformei Viitorul Tecuciului: idei pe categorii și status, voturi pe lună, timp de răspuns, zone active și rata de rezolvare a problemelor.", "/transparenta/");
 
 export default function Page() {
   return (

@@ -12,7 +12,7 @@ export default function Page() {
     startDate: e.start + ":00+02:00", endDate: e.end + ":00+02:00", eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", image: [`${SITE_URL}/og.jpg`],
     location: { "@type": "Place", name: e.place, address: { "@type": "PostalAddress", addressLocality: "Tecuci", addressRegion: "Galați", addressCountry: "RO" } },
-    organizer: { "@type": "Organization", name: "Tecuci Împreună (demo)", url: SITE_URL + "/" },
+    organizer: { "@type": "Organization", name: "Viitorul Tecuciului (demo)", url: SITE_URL + "/" },
     isAccessibleForFree: true,
   }));
   return (

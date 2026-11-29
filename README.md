@@ -1,4 +1,4 @@
-# Tecuci Împreună — demo de platformă civică
+# Viitorul Tecuciului — demo de platformă civică
 
 Demo frontend al unei platforme prin care locuitorii din **Municipiul Tecuci** propun idei, le votează, raportează probleme și văd ce face primăria cu ele. Propunere realizată de **Manotek (Ioan Manolache)**.
 
@@ -9,7 +9,7 @@ Demo frontend al unei platforme prin care locuitorii din **Municipiul Tecuci** p
 
 ## Numele platformei — 3 variante
 
-1. **Tecuci Împreună** *(ales)* — cald, incluziv, apolitic; spune exact ce face platforma: locuitori și primărie, împreună. Se potrivește cu sloganul „Tecuciul pe care îl construim împreună”.
+1. **Viitorul Tecuciului** *(ales)* — optimist, românesc, apolitic; sună bine în reclamă. (Înainte: „Tecuci Împreună”.)
 2. **Vocea Tecuciului** — puternic, dar poate suna a protest sau a presă locală, iar platforma e despre colaborare, nu doar despre a te plânge.
 3. **TecuciDecide** — modern, bun pentru bugetarea participativă, dar promite prea mult („decide”) față de rolul consultativ al votului.
 

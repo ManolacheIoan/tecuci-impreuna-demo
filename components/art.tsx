@@ -2,7 +2,7 @@ import type { CategoryId } from "@/content/types";
 import { categoryById } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-/** Emblema Tecuci Împreună: un punct de pe hartă format dintr-o frunză și siluete de clădiri. Fără stema oficială. */
+/** Emblema Viitorul Tecuciului: un punct de pe hartă format dintr-o frunză și siluete de clădiri. Fără stema oficială. */
 export function Emblem({ className = "size-10", mono }: { className?: string; mono?: boolean }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden fill="none">
@@ -20,8 +20,8 @@ export function Logo({ light }: { light?: boolean }) {
     <span className="flex items-center gap-2.5">
       <Emblem className="size-9 shrink-0" />
       <span className="leading-none">
-        <span className={cn("block font-display text-[1.15rem] font-extrabold tracking-tight", light ? "text-white" : "text-petrol")}>Tecuci Împreună</span>
-        <span className={cn("block text-[0.72rem] font-medium", light ? "text-white/75" : "text-ardezie")}>platformă civică · demo</span>
+        <span className={cn("block font-display text-[1.15rem] font-extrabold tracking-tight", light ? "text-white" : "text-petrol")}>Viitorul Tecuciului</span>
+        <span className={cn("block text-[0.72rem] font-medium", light ? "text-white/75" : "text-ardezie")}>platforma locuitorilor</span>
       </span>
     </span>
   );

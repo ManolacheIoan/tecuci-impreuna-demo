@@ -36,7 +36,7 @@ export default function Home() {
               <span className="size-2 rounded-full bg-salvie" aria-hidden />Platforma civică a Tecuciului
             </p>
             <h1 className="h-display text-[2.4rem] text-petrol sm:text-5xl lg:text-[4rem]">
-              Tecuciul pe care îl construim <span className="text-tera-d">împreună</span>
+              Viitorul Tecuciului îl <span className="text-tera-d">construim împreună</span>
             </h1>
             <p className="mt-5 max-w-xl text-xl text-ardezie">Propune o idee, votează ce contează, vezi ce se schimbă.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

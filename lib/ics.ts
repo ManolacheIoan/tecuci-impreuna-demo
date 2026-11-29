@@ -6,7 +6,7 @@ export function downloadIcs(e: CivicEvent) {
   const escTxt = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
   const now = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
   const ics = [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tecuci Impreuna (demo)//RO", "CALSCALE:GREGORIAN",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Viitorul Tecuciului (demo)//RO", "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
     `UID:${e.id}@tecuci-impreuna-demo`, `DTSTAMP:${now}`,
     `DTSTART;TZID=Europe/Bucharest:${dt(e.start)}`, `DTEND;TZID=Europe/Bucharest:${dt(e.end)}`,
