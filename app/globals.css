@@ -20,7 +20,7 @@
   --shadow-card: 0 1px 2px rgb(15 76 92 / .06), 0 8px 24px -12px rgb(15 76 92 / .18);
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
 html[data-scale="-1"] { font-size: 93.75%; }
 html[data-scale="1"] { font-size: 112.5%; }
 html[data-scale="2"] { font-size: 125%; }

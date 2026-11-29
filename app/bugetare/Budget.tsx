@@ -23,7 +23,7 @@ export function BudgetVoting() {
   const rows = [...projects].sort((a, b) => b.votes - a.votes).map((p) => ({ name: p.title.length > 28 ? p.title.slice(0, 26) + "…" : p.title, value: p.votes }));
   return (
     <>
-      <div className="sticky top-28 z-10 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-linie bg-white/95 p-4 shadow-sm">
+      <div className="sticky top-20 z-10 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-linie bg-white/95 p-4 shadow-sm">
         <p className="flex items-center gap-2 font-semibold"><Vote className="size-5 text-tera-d" aria-hidden />
           <span aria-live="polite">{left > 0 ? `Mai ai ${left} ${left === 1 ? "vot" : "voturi"} din ${budgetMaxVotes}` : "Ai folosit toate cele 3 voturi"}</span>
         </p>

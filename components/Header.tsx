@@ -76,10 +76,13 @@ export function Header() {
   const active = (href: string) => path?.startsWith(href);
 
   return (
-    <header className="no-print sticky top-0 z-40">
+    <>
+    <div className="no-print">
       <a href="#continut" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold">Sari la conținut</a>
       <DemoBanner />
       <AlertBar />
+    </div>
+    <header className="no-print sticky top-0 z-50">
       <div className="border-b border-linie bg-cald/95 supports-[backdrop-filter]:bg-cald/90">
         <div className="container-x flex h-16 items-center gap-4">
           <Link href="/" className="shrink-0 rounded-lg" aria-label={`${site.name} — acasă`}><Logo /></Link>
@@ -140,5 +143,6 @@ export function Header() {
         </div>
       )}
     </header>
+    </>
   );
 }

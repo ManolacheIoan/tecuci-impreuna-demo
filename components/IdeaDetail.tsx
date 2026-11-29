@@ -185,7 +185,7 @@ export function IdeaDetail({ id }: { id: string }) {
           <Comments ideaId={idea.id} />
         </div>
 
-        <aside className="lg:sticky lg:top-28 lg:self-start">
+        <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="card space-y-5 p-6">
             <div>
               <p className="font-display text-4xl font-extrabold text-petrol tabular-nums">{idea.votes}</p>

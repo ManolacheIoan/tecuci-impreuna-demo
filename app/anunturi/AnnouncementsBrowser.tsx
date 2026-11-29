@@ -56,7 +56,7 @@ export function AnnouncementsBrowser() {
         </ul>
       </div>
 
-      <aside className="lg:sticky lg:top-28 lg:self-start">
+      <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="card p-6">
           <h2 className="h3 flex items-center gap-2 text-lg text-petrol"><BellRing className="size-5" aria-hidden />Abonează-te la categorii</h2>
           <p className="mt-1 text-sm text-ardezie">Primești o notificare când apare un anunț nou. (demo — salvat în browser)</p>
