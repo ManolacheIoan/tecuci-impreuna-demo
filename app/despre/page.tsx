@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Heart, Scale, ShieldCheck, Users, MessageSquareOff, Ban, Eye, Clock, FileText } from "lucide-react";
 import { PageHero, SectionHead, DemoTag } from "@/components/ui";
 import { CityScene } from "@/components/art";
+import { Faq } from "@/components/guide";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/utils";
 
@@ -21,14 +22,6 @@ const commitments = [
   { icon: Users, t: "Întâlniri cu cetățenii", d: "în fiecare cartier, cel puțin o dată pe an." },
 ];
 
-const faq = [
-  ["Cine poate propune o idee?", "Orice persoană care locuiește, muncește sau învață în Tecuci, de la 14 ani în sus. Nu trebuie să fii expert: e suficient să descrii clar problema și ce ai schimba."],
-  ["Cum se votează?", "Apeși butonul „Susțin” de pe o idee. Poți susține oricâte idei vrei, dar o singură dată pe fiecare. În varianta reală, votul se face după o autentificare simplă (de exemplu cu numărul de telefon), ca fiecare persoană să voteze o singură dată."],
-  ["Ce se întâmplă cu ideea mea?", `Ideea e verificată (să respecte regulile), apoi publicată pentru vot. Dacă trece de ${site.threshold} de voturi, primăria o analizează și răspunde oficial în maximum ${site.responseDays} de zile [propunere]. Poți urmări fiecare pas pe pagina ideii.`],
-  ["Cum e protejată identitatea mea?", "Public apare doar prenumele și inițiala numelui. E-mailul și telefonul nu se publică niciodată și se folosesc doar ca să te anunțăm despre ideea ta. Datele se prelucrează conform GDPR."],
-  ["Pot propune ceva care ține de alte instituții?", "Da. Dacă ideea nu ține de primărie (de exemplu de un drum național), vei primi un răspuns cu instituția potrivită."],
-  ["Ce diferență e între o idee și o problemă raportată?", "O idee e o îmbunătățire care are nevoie de vot (un parc nou, o pistă de biciclete). O problemă raportată e ceva stricat care trebuie reparat (o groapă, un bec ars) și nu are nevoie de vot."],
-];
 
 export default function Page() {
   return (
@@ -62,14 +55,7 @@ export default function Page() {
 
       <section className="container-x max-w-4xl py-6" aria-labelledby="faq-h">
         <h2 id="faq-h" className="h2 mb-6 text-petrol">Întrebări frecvente</h2>
-        <div className="space-y-3">
-          {faq.map(([q, a]) => (
-            <details key={q} className="card group p-5 open:pb-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">{q}<span className="grid size-8 shrink-0 place-items-center rounded-full bg-petrol-50 text-petrol transition-transform group-open:rotate-45" aria-hidden>+</span></summary>
-              <p className="mt-3 text-ardezie">{a}</p>
-            </details>
-          ))}
-        </div>
+        <Faq />
         <p className="mt-8 flex items-center gap-2 text-ardezie"><ShieldCheck className="size-5 text-salvie-d" aria-hidden />Vezi și <Link href="/confidentialitate/" className="font-semibold text-petrol underline">politica de confidențialitate</Link>.</p>
       </section>
     </>

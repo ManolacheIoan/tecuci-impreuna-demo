@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 const cols = [
   { title: "Participă", links: [["/idei/", "Idei"], ["/propune/", "Propune o idee"], ["/raporteaza/", "Raportează o problemă"], ["/bugetare/", "Bugetare participativă"], ["/voluntariat/", "Voluntariat"]] },
   { title: "Informează-te", links: [["/anunturi/", "Anunțuri"], ["/harta/", "Harta orașului"], ["/transparenta/", "Transparență"], ["/evenimente/", "Evenimente"], ["/probleme/", "Probleme raportate"]] },
-  { title: "Platforma", links: [["/despre/", "Despre platformă"], ["/reguli/", "Regulile comunității"], ["/primarie/", "Pentru primărie"], ["/prezentare/", "Prezentare"], ["/cont/", "Contul meu"]] },
+  { title: "Platforma", links: [["/ghid/", "Ghid de folosire"], ["/despre/", "Despre platformă"], ["/reguli/", "Regulile comunității"], ["/primarie/", "Pentru primărie"], ["/prezentare/", "Prezentare"], ["/cont/", "Contul meu"]] },
   { title: "Legal", links: [["/confidentialitate/", "Confidențialitate (GDPR)"], ["/cookies/", "Cookies"], ["/termeni/", "Termeni și condiții"], ["/accesibilitate/", "Declarație de accesibilitate"]] },
 ];
 

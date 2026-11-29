@@ -9,6 +9,7 @@ import { events } from "@/content/events";
 import { site, zoneById, eventTypes } from "@/content/site";
 import type { ImageKey } from "@/content/images";
 import { fmtDate, fmtTime } from "@/lib/utils";
+import { ActionTiles, Facts, IdeaOrProblem, StatusJourney, Faq, HelpBox, faq } from "@/components/guide";
 
 const steps = [
   { icon: PenLine, title: "Propui", text: "Scrii ideea ta în câțiva pași simpli: ce problemă rezolvă și unde." },
@@ -38,13 +39,13 @@ export default function Home() {
             <h1 className="h-display text-[2.4rem] text-petrol sm:text-5xl lg:text-[4rem]">
               Viitorul Tecuciului îl <span className="text-tera-d">construim împreună</span>
             </h1>
-            <p className="mt-5 max-w-xl text-xl text-ardezie">Propune o idee, votează ce contează, vezi ce se schimbă.</p>
+            <p className="mt-5 max-w-xl text-xl leading-relaxed text-ardezie">Aici spui ce ai vrea să se schimbe în oraș. Vecinii votează, primăria răspunde, iar tu vezi pas cu pas ce se face.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/propune/" className="btn btn-primary !min-h-14 !px-7 text-lg"><Plus className="size-5" aria-hidden />Propune o idee</Link>
               <Link href="/idei/?sort=voturi" className="btn btn-ghost !min-h-14 !px-7 text-lg"><TrendingUp className="size-5" aria-hidden />Vezi cele mai votate</Link>
             </div>
             <p className="mt-6 flex items-center gap-2 text-[0.95rem] text-ardezie">
-              <ShieldCheck className="size-4 text-salvie-d" aria-hidden />Apolitică, gratuită și deschisă tuturor locuitorilor.
+              <ShieldCheck className="size-4 text-salvie-d" aria-hidden />Gratuită, apolitică și ușor de folosit, de pe telefon sau calculator.
             </p>
           </div>
           <div className="relative">
@@ -61,6 +62,64 @@ export default function Home() {
       {/* CIFRE */}
       <section className="container-x -mt-2 pb-6 pt-4 md:pt-8" aria-label="Cifrele platformei">
         <LiveStats />
+      </section>
+
+      {/* CE POȚI FACE */}
+      <section className="container-x py-14 md:py-20" aria-labelledby="actiuni-h">
+        <div className="mb-8 max-w-2xl md:mb-10">
+          <p className="eyebrow mb-2">Începe de aici</p>
+          <h2 id="actiuni-h" className="h2 text-petrol">Ce poți face pe platformă</h2>
+          <p className="mt-3 text-lg text-ardezie">Alege ce vrei să faci. Fiecare pas e explicat pe pagină, pe înțelesul tuturor.</p>
+        </div>
+        <ActionTiles />
+      </section>
+
+      {/* PE SCURT */}
+      <section className="border-y border-linie bg-salvie-50/60 py-14 md:py-20" aria-labelledby="pescurt-h">
+        <div className="container-x grid gap-10 lg:grid-cols-[1fr_2.2fr] lg:gap-16">
+          <div>
+            <p className="eyebrow mb-2">Pe scurt</p>
+            <h2 id="pescurt-h" className="h2 text-petrol">Ce este {site.name}?</h2>
+            <p className="mt-4 text-lg text-ardezie">Gândește-te la o cutie de sugestii a orașului, doar că toată lumea vede ce s-a propus, cine susține și ce răspunde primăria.</p>
+            <Link href="/ghid/" className="btn btn-ghost mt-6">Ghidul complet, pas cu pas</Link>
+          </div>
+          <Facts />
+        </div>
+      </section>
+
+      {/* CUM FUNCȚIONEAZĂ */}
+      <section className="bg-petrol py-16 text-white md:py-20">
+        <div className="container-x">
+          <p className="eyebrow mb-2 !text-[#a8d5bd]">Simplu, în 4 pași</p>
+          <h2 className="h2 max-w-2xl">Cum funcționează</h2>
+          <ol className="mt-10 grid gap-5 md:grid-cols-4">
+            {steps.map((s, n) => (
+              <li key={s.title} className="h-full"><Reveal delay={n * 0.1} className="h-full">
+                <div className="relative h-full rounded-2xl border border-white/15 bg-white/5 p-6">
+                  <span className="font-display text-5xl font-extrabold text-white/15" aria-hidden>{n + 1}</span>
+                  <s.icon className="mt-2 size-8 text-tera" aria-hidden />
+                  <h3 className="h3 mt-4 text-xl">{s.title}</h3>
+                  <p className="mt-2 text-white/80">{s.text}</p>
+                </div>
+              </Reveal></li>
+            ))}
+          </ol>
+          <div className="mt-14 border-t border-white/15 pt-10">
+            <h3 className="h3 text-xl">Ce înseamnă fiecare etichetă de pe o idee</h3>
+            <p className="mt-1 mb-6 text-white/75">Așa știi oricând unde a ajuns o propunere.</p>
+            <StatusJourney dark />
+          </div>
+        </div>
+      </section>
+
+      {/* IDEE SAU PROBLEMĂ */}
+      <section className="container-x py-14 md:py-20" aria-labelledby="iop-h">
+        <div className="mx-auto mb-10 max-w-2xl text-center">
+          <p className="eyebrow mb-2">Nu știi ce să alegi?</p>
+          <h2 id="iop-h" className="h2 text-petrol">Idee sau problemă?</h2>
+          <p className="mt-3 text-lg text-ardezie">Diferența e simplă: o idee aduce ceva nou, o problemă înseamnă ceva stricat.</p>
+        </div>
+        <IdeaOrProblem />
       </section>
 
       {/* TOP IDEI */}
@@ -110,26 +169,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CUM FUNCȚIONEAZĂ */}
-      <section className="bg-petrol py-16 text-white md:py-20">
-        <div className="container-x">
-          <p className="eyebrow mb-2 !text-[#a8d5bd]">Simplu, în 4 pași</p>
-          <h2 className="h2 max-w-2xl">Cum funcționează</h2>
-          <ol className="mt-10 grid gap-5 md:grid-cols-4">
-            {steps.map((s, n) => (
-              <li key={s.title} className="h-full"><Reveal delay={n * 0.1} className="h-full">
-                <div className="relative h-full rounded-2xl border border-white/15 bg-white/5 p-6">
-                  <span className="font-display text-5xl font-extrabold text-white/15" aria-hidden>{n + 1}</span>
-                  <s.icon className="mt-2 size-8 text-tera" aria-hidden />
-                  <h3 className="h3 mt-4 text-xl">{s.title}</h3>
-                  <p className="mt-2 text-white/80">{s.text}</p>
-                </div>
-              </Reveal></li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       {/* HARTĂ */}
       <section className="container-x py-14 md:py-20">
         <SectionHead eyebrow="Pe hartă" title="Ce se întâmplă în cartierul tău" intro="Ideile (pini colorați pe categorii) și problemele raportate (pătrate)." action={{ href: "/harta/", label: "Deschide harta" }} />
@@ -169,6 +208,16 @@ export default function Home() {
           <p className="mt-3 text-xl font-semibold leading-snug text-ink">„Primăria răspunde oficial la orice idee care trece de {site.threshold} de voturi, în maximum {site.responseDays} de zile.”</p>
           <p className="mt-4"><DemoTag>[propunere]</DemoTag></p>
         </div>
+      </section>
+
+      {/* ÎNTREBĂRI */}
+      <section className="container-x grid gap-6 pb-14 md:pb-20 lg:grid-cols-[2fr_1fr]" aria-labelledby="faq-h">
+        <div>
+          <p className="eyebrow mb-2">Întrebări frecvente</p>
+          <h2 id="faq-h" className="h2 mb-6 text-petrol">Ce întreabă oamenii cel mai des</h2>
+          <Faq items={faq.slice(0, 6)} />
+        </div>
+        <div className="lg:pt-[5.5rem]"><HelpBox /></div>
       </section>
 
       {/* NEWSLETTER */}

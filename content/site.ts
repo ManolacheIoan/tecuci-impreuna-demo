@@ -33,6 +33,7 @@ export const nav = [
   { href: "/bugetare/", label: "Bugetare" },
   { href: "/transparenta/", label: "Transparență" },
   { href: "/evenimente/", label: "Evenimente" },
+  { href: "/ghid/", label: "Ghid" },
 ];
 
 export const moreNav = [
