@@ -97,7 +97,7 @@ export function Header() {
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <div className="hidden md:block"><A11yControls /></div>
-            <Link href="/cont/" className="hidden h-10 items-center gap-2 rounded-full px-3 text-sm font-medium text-petrol hover:bg-petrol-50 lg:flex">
+            <Link href="/cont/" className="hidden h-10 items-center gap-2 rounded-full px-3 whitespace-nowrap text-sm font-medium text-petrol hover:bg-petrol-50 lg:flex">
               <UserRound className="size-4" aria-hidden />{user ? user.name : "Contul meu"}
             </Link>
             <Link href="/propune/" className="btn btn-primary hidden !min-h-10 !py-2 sm:inline-flex"><Plus className="size-4" aria-hidden />Propune o idee</Link>
