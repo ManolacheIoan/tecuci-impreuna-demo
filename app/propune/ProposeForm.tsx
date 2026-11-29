@@ -172,7 +172,10 @@ export function ProposeForm() {
 
         {step === 5 && cat && (
           <div className="overflow-hidden rounded-[1.25rem] border border-linie">
-            {photo ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={photo} alt="Poza ideii" className="aspect-[16/7] w-full object-cover" /> : <IdeaArt category={cat.id} className="aspect-[16/7]" />}
+            {photo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={photo} alt="Poza ideii" className="aspect-[16/7] w-full object-cover" />
+            ) : <IdeaArt category={cat.id} className="aspect-[16/7]" />}
             <div className="space-y-4 p-5">
               <div className="flex flex-wrap gap-2"><CategoryBadge id={cat.id} /><StatusPill status="noua" /></div>
               <h3 className="h3 text-2xl">{f.title}</h3>

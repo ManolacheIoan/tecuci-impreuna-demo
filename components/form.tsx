@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { motion } from "framer-motion";
 import { Check, ImagePlus, X } from "lucide-react";
 import { cn } from "@/lib/utils";
