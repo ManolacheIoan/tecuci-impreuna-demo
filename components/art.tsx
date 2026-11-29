@@ -21,7 +21,7 @@ export function Logo({ light }: { light?: boolean }) {
       <Emblem className="size-9 shrink-0" />
       <span className="leading-none">
         <span className={cn("block font-display text-[1.15rem] font-extrabold tracking-tight", light ? "text-white" : "text-petrol")}>Viitorul Tecuciului</span>
-        <span className={cn("block text-[0.72rem] font-medium", light ? "text-white/75" : "text-ardezie")}>platforma locuitorilor</span>
+        <span className={cn("mt-1.5 block pl-px font-display text-[0.8rem] font-semibold tracking-[0.01em]", light ? "text-white/90" : "text-salvie-d")}>platforma locuitorilor</span>
       </span>
     </span>
   );
