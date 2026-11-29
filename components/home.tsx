@@ -12,7 +12,7 @@ import { announcementTypes } from "@/content/site";
 import { useApp } from "@/lib/store";
 import { fmtDate } from "@/lib/utils";
 
-export function LiveStats({ dark }: { dark?: boolean }) {
+export function LiveStats({ dark, strip }: { dark?: boolean; strip?: boolean }) {
   const s = useStats();
   const items = [
     { icon: Lightbulb, value: s.ideas, label: "idei propuse" },
@@ -20,6 +20,19 @@ export function LiveStats({ dark }: { dark?: boolean }) {
     { icon: CheckCircle2, value: s.solved, label: "probleme rezolvate" },
     { icon: Users, value: s.people, label: "locuitori implicați" },
   ];
+  if (strip) return (
+    <div>
+      <dl className="grid grid-cols-2 gap-y-6 md:grid-cols-4">
+        {items.map(({ value, label }, n) => (
+          <div key={label} className={n % 2 ? "border-l border-linie pl-5 md:pl-8" : n ? "md:border-l md:border-linie md:pl-8" : ""}>
+            <dd className="font-display text-4xl font-extrabold tracking-tight text-petrol md:text-5xl"><CountUp value={value} /></dd>
+            <dt className="mt-1 text-ardezie">{label}</dt>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-4"><DemoTag /></p>
+    </div>
+  );
   return (
     <div>
       <dl className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">

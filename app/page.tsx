@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Plus, TrendingUp, PenLine, Users, Building2, Hammer, CalendarDays, MapPin, Quote, ShieldCheck } from "lucide-react";
-import { CityScene, IdeaArt } from "@/components/art";
+import { PenLine, Users, Building2, Hammer, CalendarDays, MapPin, Quote, ShieldCheck } from "lucide-react";
+import { IdeaArt } from "@/components/art";
+import { Hero } from "@/components/hero";
 import { Photo, SectionHead, DemoTag } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import { LiveStats, TopIdeas, NewsStrip, MapPreview, Newsletter, ArrowLink } from "@/components/home";
@@ -28,40 +29,11 @@ export default function Home() {
   const upcoming = [...events].sort((a, b) => a.start.localeCompare(b.start)).slice(0, 3);
   return (
     <>
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-petrol-50 via-cald to-cald">
-        <div className="dot-grid absolute inset-x-0 top-0 h-80 opacity-70" aria-hidden />
-        <div className="container-x relative grid items-center gap-10 py-12 md:py-20 lg:grid-cols-[1.1fr_1fr]">
-          <div>
-            <p className="eyebrow mb-4 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 shadow-sm">
-              <span className="size-2 rounded-full bg-salvie" aria-hidden />Platforma civică a Tecuciului
-            </p>
-            <h1 className="h-display text-[2.4rem] text-petrol sm:text-5xl lg:text-[4rem]">
-              Viitorul Tecuciului îl <span className="text-tera-d">construim împreună</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-xl leading-relaxed text-ardezie">Aici spui ce ai vrea să se schimbe în oraș. Vecinii votează, primăria răspunde, iar tu vezi pas cu pas ce se face.</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/propune/" className="btn btn-primary !min-h-14 !px-7 text-lg"><Plus className="size-5" aria-hidden />Propune o idee</Link>
-              <Link href="/idei/?sort=voturi" className="btn btn-ghost !min-h-14 !px-7 text-lg"><TrendingUp className="size-5" aria-hidden />Vezi cele mai votate</Link>
-            </div>
-            <p className="mt-6 flex items-center gap-2 text-[0.95rem] text-ardezie">
-              <ShieldCheck className="size-4 text-salvie-d" aria-hidden />Gratuită, apolitică și ușor de folosit, de pe telefon sau calculator.
-            </p>
-          </div>
-          <div className="relative">
-            <CityScene className="w-full drop-shadow-sm" />
-            <div className="card absolute -bottom-6 left-4 hidden max-w-[16rem] p-4 sm:block">
-              <p className="text-sm font-semibold text-salvie-d">Realizată recent</p>
-              <p className="h3 mt-1 text-base">Loc de joacă modern în Cartierul Est</p>
-              <p className="mt-1 text-sm text-ardezie">312 voturi · <span className="demo-tag">exemplu</span></p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       {/* CIFRE */}
-      <section className="container-x -mt-2 pb-6 pt-4 md:pt-8" aria-label="Cifrele platformei">
-        <LiveStats />
+      <section className="container-x pt-10 md:pt-14" aria-label="Cifrele platformei">
+        <LiveStats strip />
       </section>
 
       {/* CE POȚI FACE */}

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Lightbulb, MapPin, Send } from "lucide-react";
 import { categories, site, zones, zoneById } from "@/content/site";
 import type { CategoryId, Idea, ZoneId } from "@/content/types";
@@ -24,6 +24,11 @@ function nearestZone(lat: number, lng: number): ZoneId {
 export function ProposeForm() {
   const [step, setStep] = useState(0);
   const [f, setF] = useState({ title: "", category: "" as CategoryId | "", problem: "", solution: "", beneficiaries: "", zone: "" as ZoneId | "", name: "", email: "", phone: "", gdpr: false });
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("titlu");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (t) setF((x) => ({ ...x, title: t.slice(0, 90) }));
+  }, []);
   const [point, setPoint] = useState<[number, number] | null>(null);
   const [photo, setPhoto] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
