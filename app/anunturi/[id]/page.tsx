@@ -12,7 +12,8 @@ export const dynamicParams = false;
 export function generateStaticParams() { return announcements.map((a) => ({ id: a.id })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-  const a = announcements.find((x) => x.id === (await params).id);
+  const { id } = await params;
+  const a = announcements.find((x) => x.id === id);
   return a ? pageMeta(a.title, a.excerpt + " (anunț demo)", `/anunturi/${a.id}/`) : {};
 }
 

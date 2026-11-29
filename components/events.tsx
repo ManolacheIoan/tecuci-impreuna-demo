@@ -48,7 +48,7 @@ export function EventCard({ e }: { e: CivicEvent }) {
 const days = ["L", "Ma", "Mi", "J", "V", "S", "D"];
 
 export function EventsCalendar() {
-  const events = useMemo(getEvents, []);
+  const events = useMemo(() => getEvents(), []);
   const [month, setMonth] = useState(events[0].start.slice(0, 7));
   const [y, m] = month.split("-").map(Number);
   const first = new Date(y, m - 1, 1);
