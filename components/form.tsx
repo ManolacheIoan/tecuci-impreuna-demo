@@ -37,7 +37,7 @@ export function PhotoPicker({ value, onChange, id }: { value: string | null; onC
   const ref = useRef<HTMLInputElement>(null);
   return (
     <div>
-      <input ref={ref} id={id} type="file" accept="image/*" className="sr-only" onChange={(e) => {
+      <input ref={ref} id={id} type="file" aria-label="Alege o poză (opțional)" accept="image/*" className="sr-only" onChange={(e) => {
         const f = e.target.files?.[0];
         if (f) onChange(URL.createObjectURL(f));
       }} />

@@ -62,7 +62,7 @@ function Moderation({ flash }: { flash: (t: string) => void }) {
         {pending.map((i) => (
           <li key={i.id} className="card p-5">
             <div className="flex flex-wrap items-center gap-2"><CategoryBadge id={i.category} /><StatusPill status={i.status} /><span className="text-sm text-ardezie">{i.author} · {fmtDate(i.date, true)} · {zoneById[i.zone].label}</span></div>
-            <h3 className="h3 mt-2 text-lg"><Link href={ideaHref(i)} className="hover:underline">{i.title}</Link></h3>
+            <h2 className="h3 mt-2 text-lg"><Link href={ideaHref(i)} className="hover:underline">{i.title}</Link></h2>
             <p className="mt-1 text-ardezie">{i.problem}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <button className="btn btn-petrol !min-h-11" onClick={() => { change(i.id, { status: "vot", note: "Ideea respectă regulile și a fost publicată pentru vot.", date: today() }); flash("Ideea a fost publicată pentru vot"); }}>

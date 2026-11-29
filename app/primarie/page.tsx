@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/ui";
 import { AdminPanel } from "./AdminPanel";
 
-export const metadata: Metadata = { title: "Pentru primărie (demo)", description: "Demo de interfață de administrare: moderare idei, schimbare status, răspuns oficial, publicare anunțuri.", robots: { index: false } };
+export const metadata: Metadata = { title: "Pentru primărie (demo)", description: "Demo de interfață de administrare: moderare idei, schimbare status, răspuns oficial, publicare anunțuri." };
 
 export default function Page() {
   return (

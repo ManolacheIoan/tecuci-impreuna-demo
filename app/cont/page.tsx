@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/ui";
 import { Account } from "./Account";
 
-export const metadata: Metadata = { title: "Contul meu", description: "Ideile tale, voturile, notificările și setările de abonare (demo).", robots: { index: false } };
+export const metadata: Metadata = { title: "Contul meu", description: "Ideile tale, voturile, notificările și setările de abonare (demo)." };
 
 export default function Page() {
   return (
