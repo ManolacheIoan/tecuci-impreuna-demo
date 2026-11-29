@@ -97,6 +97,7 @@ html.hc .hc-solid { background: #fff !important; color: #000 !important; }
 
 @media print {
   .no-print { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: #fff; }
   .print-break { break-after: page; }
   .slide { min-height: auto !important; padding: 1.5cm 0 !important; box-shadow: none !important; }

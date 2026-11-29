@@ -33,7 +33,7 @@ function AlertBar() {
         <AlertTriangle className="size-4 shrink-0 text-amber-700" aria-hidden />
         <p className="min-w-0 flex-1">
           <span className="font-semibold">Urgent:</span>{" "}
-          <Link href={`/anunturi/${urgent.id}/`} className="underline underline-offset-2">{urgent.title}</Link>
+          <Link href={urgent.local ? "/anunturi/" : `/anunturi/${urgent.id}/`} className="underline underline-offset-2">{urgent.title}</Link>
           <span className="demo-tag ml-2 hidden sm:inline-flex">demo</span>
         </p>
         <button onClick={() => dismiss(urgent.id)} className="grid size-9 shrink-0 place-items-center rounded-full hover:bg-amber-100" aria-label="Închide alerta">
